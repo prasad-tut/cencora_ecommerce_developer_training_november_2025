@@ -1,0 +1,1074 @@
+Language- media to communicate
+
+Syntax and semantic- 
+syntax- rules to writ instructions, grammar
+semantic- structure, context, meaning
+1-2-2025	1st Feb 2025	dd-mm-yyyy
+		2nd Jan 2025	mm-dd-yyyy
+
+
+Character set- set of symbols that language understands
+letters: A-Z, a-z 
+digits: 0-9
+symbol: ~!@#$%^&*()+=-`{}|":<>?,./;'[]\ ...
+
+Keywords- predefined words, must be written in lowercase
+example- int if else for break null true false goto const
+
+Identifiers-names assigned to program elements, user defined names
+rules for declaration-
+can contain letters, digits, underscores, dollars
+cannot start with digit
+cannot contain any other symbols (not even blank space)
+must not match keyword
+length not restricted
+
+example-
+medicine@2025	//invalid, uses special character
+2025medicine	//invalid, starts with digit
+medicine_2025	//valid
+medicine 2025	//invalid, contains space
+_2025medicine	//valid
+$2025medicine	//valid
+
+//naming standard
+pascal case- example CencoraProduct
+camel case- example cencoraProduct
+
+type(class/interface/enumerator)- pascal case
+method/variable/object- camel case
+package-lowercase
+constant- uupercase
+
+class PRODUCT{		//rule wise correct but fails standard wise
+	...
+}
+
+package hello;
+
+public class HelloWorld {
+	public static void main(String...arguments) {
+		System.out.println("Hello World");
+	}
+}
+
+
+//keywords- package, public, class, static, void
+//identifiers- hello, HelloWorld, main, arguments
+//access modifiers- public, protected, default/friendly, private
+//non access modifier- static, abstract, final, native, strictfp, volatile, transient, synchronized
+
+//comments- non executable statements
+// single line comment
+
+/*
+multi
+line
+comment
+*/
+
+/**
+*doc
+*type
+*comments
+*/
+
+//Architectural components-
+JDK
+JRE
+JVM
+
+//Editions-
+Standard
+Enterprise
+Mobile
+
+
+//environment
+//to compile
+javac filename
+.java-> compiler -> .class (bytecode)
+
+//to interprete (execute)
+java classname
+.class -> interpreter-> native code
+
+//example
+Hello.java
+class A{
+	....
+}
+
+class B{
+	....
+	main(){...}
+}
+
+class C{
+	....
+}
+
+//compilation-
+javac Hello.java
+	A.class
+	B.class
+	C.class
+	
+//interpretation-
+java B
+
+
+//one .java file can contain multiple classes
+//max one class can be public
+//public class and file name must be exactly same
+
+//datatype
+primitive(value type)
+non-primitive(reference /address type)
+
+datatype	size(byte)	value		object-counterpart/wrapper-class
+--------------------------------------------------------------------------------------
+boolean		1 bit		false		Boolean
+byte		1		0		Byte
+char		2		'\u0000'	Character
+short		2		0		Short
+int 		4		0		Integer
+long		8		0L		Long
+float		4		0.0F		Float
+double		8		0.0D		Double
+Object		-		null		-
+
+
+//each of above type has certain range
+boolean- true and false
+byte- -128 to 127
+byte x;	-128<=x<=127
+
+numeric- Byte, Short, Integer, Long, Float, Double, all subclasses of Number
+non-numeric- Boolean, Character, all direct subclasses of Object
+all wrapper classes are final
+
+Boolean flag;	//initial value- null
+boolean flag; //initial value- false
+
+
+//define the field
+[modifier] datatype varname [=value];
+private static double tax=.05;
+private double tax=.05;
+static double tax=.05;
+double tax=.05;
+double tax;		//min declaration
+
+//define  constant
+[modifier] final datatype constname=value;
+private static final TAX=0.05;
+
+
+//method definition
+[modifier] return-type method-name([arguments]){
+	statements
+}
+
+void setProductName(String productName){
+		//code
+}
+
+
+String getProductName(){
+	return "";
+}
+
+//define the class
+[modifier] class class-name{
+	member definition
+}
+
+
+class Product{
+	String  name;
+	int id;
+	double price;
+	void calFinalPrice(){
+		//code
+	}
+}
+
+
+//example
+
+package fundamentals;
+
+class Product{
+	int id;
+	String name;
+	double price;
+	
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public double getPrice() {
+		return price;
+	}
+	public void setPrice(double price) {
+		this.price = price;
+	}
+	
+	@Override
+	public String toString() {
+		return "Product [id=" + id + ", name=" + name + ", price=" + price + "]";
+	}
+	
+	public double getFinalPrice(double tax) {
+		return price+(price*tax);
+	}
+}
+public class Datatype {
+	public static void main(String[] args) {
+		Product product=new Product();
+		product.setId(101);
+		product.setName("Cough syrup");
+		product.setPrice(1.2);
+		System.out.println(product);
+		System.out.println("Final price INR "+product.getFinalPrice(0.05));
+	}
+}
+
+
+//Types of statements
+Sequential statements
+	//executed in sequence- declaration, expression, i/o
+Selection/Branching statements
+	//executed selectively- if, if-else, if-else if-else, switch-case
+Looping/Iteration statements
+	//executed repeatatively- for, while, do-while, enhanced for loop
+
+
+//Control structures
+Selection/Branching statements
+//if
+if(condition){
+	statements
+}
+
+//example
+if(price<=1.0){
+	tax=.05;
+}
+
+
+//if-else
+if(condition){
+	statements
+}
+else{
+	statements
+}
+
+//example
+if(price<=1.0){
+	tax=.05;
+}
+else{
+	tax=.08;
+}
+
+//if-else if-else
+if(condition1){
+	statements1
+}
+else if(condition2){
+	statemets2
+}
+....
+else{
+	statementsn
+}
+
+//example
+if(price<=1.0){
+	tax=.05;
+}
+else if(price>1.0 && price<=5.0){
+	tax=.08;
+}
+else{
+	tax=.10;
+}
+
+//switch-case
+switch(expression){
+	case var1/const1:
+		statements
+		break;
+	case var2/const2:
+		statements
+		break;
+	...
+	default:
+		statements
+		break;
+}
+
+//example
+String type;
+//assign value to type
+switch(type){
+	case "generic":
+		tax=.02;
+	case "non-generic":
+		tax=0.5;
+	default:
+		tax=.01;
+}
+
+
+Looping/iteration statements
+	entry-controlled(pretest)
+		for
+		while
+	exit-controlled(posttest)
+		do-while
+
+
+//for
+for(counter-initialization; condition; counter-change){
+	statements
+}
+
+for(i=1;i<=10;i++){
+	//code
+}
+//print i
+
+
+//while
+while(condition){
+	statements
+}
+
+i=1;
+while(i<=10){
+	//code
+	i+=1;
+}
+
+//do-while
+do{
+	statements
+}while(condition);
+
+
+i=1;
+do{
+	//code
+	i+=1;
+}while(i<=10);
+
+
+//Operators-
+finalPrice=basePrice+(basePrice*0.05)
+
+//operators: =,+,*
+//operands: finalPrice, basePrice, 0.05
+//operators have precedence(priority) and associativity(order of execution, L->R or R->L)
+
+//based on no of operands
+unary 
+binary
+ternary
+
+//based on operation
+arithmetic
+logical
+relational
+assignment
+etc...
+
+//arithmetic ops
++
+-
+*
+/
+%
+
+let a=5.0, b=2
+float c=a/b	c=2.5
+float d=a%b	d=???		, % should not be used with real operands
+
+//relational ops
+>
+>=
+<
+<=
+!=
+==
+instanceof
+
+//logical ops
+&&
+||
+!
+
+if(a>b){
+	//code
+}
+
+OR
+
+if(!(a<=b)){
+	//code
+}
+
+
+//bitwise ops
+&
+|
+^
+<<
+>>
+>>>
+
+//assignment ops
+=
++=
+-=
+/=
+%=
+&=
+|=
+...
+
+//condition op (ternary op)
+?:
+(condition)?exp1:exp2
+
+a=(b>c)?b:c;
+
+//unary ops
++
+-
+++
+--
+(type)
+!
+~
+
+
+let a=10
+a=+10	
+
+let a=10
+-a	=>a=-10
+
+let a=10
+++a	=> a=11
+
+let a=10
+a++	=>a=11
+
+
+let a=1,b=2,c=3
+d=a+b*c++
+d=7
+
+let a=1,b=2,c=3
+d=a+b*++c
+d=9
+
+let a=10
+a=a++ + ++a
+a=22
+
+let a=10
+~a	=> a=-11
+let a=-11
+~a	=>a=10
+
+let a=10,b=5
+c=a+(~b+1)=a-b=5
+
+//type casting
+
+implicit- lower-> higher
+
+char->int->long
+byte->int->float->double
+....
+
+explicit- higher->lower
+
+
+
+int x;
+double y;
+x=123;
+y=x;		//implicit casting
+=>y=123.0
+
+
+int x;
+double y;
+y=123.54;
+//x=y;	//error
+x=(int)y;	//explicit casting
+=>x=123
+
+//comma is the lowest precedence operator
+
+
+//array- set of elements
+//array declaration
+datatype[]arrayname;
+//array instantiation
+arrayname=new datatype[size];
+
+int[]nos;
+nos=new int[100];
+
+//one liner
+int[]nos=new int[100];
+nos[0]
+...
+nos[99]
+
+//compile time initialization
+datatype[]arrayname=new datatype[]{list of values};
+int[]nos=new int[]{10,20,30,40,50};
+int[]nos={10,20,30,40,50};
+nos[0]=10
+...
+nos[4]=50
+
+nos.length=> size of the array
+nos[nos.length-1]=> 50
+
+//enhanced for loop
+int[]nos={10,20,30,40,50};
+
+//traverse through this array
+for(i=0;i<nos.length;i++){
+	System.out.println(nos[i]);
+}
+
+//enhanced for loop
+for(datatype varname:arrayname){
+	statements
+}
+
+//traverse through this array using adv for loop
+for(int i:nos){
+	System.out.println(i);
+}
+
+String[]products={"laptop","mobile","charger","projector","mouse"};
+//iterate through
+for(String product:products){
+	System.out.println(product);
+}
+
+
+//OOP
+follows bottom-up approach
+features-
+class
+object
+abstraction
+encapsulation
+inheritance
+polymorphism
+concurrency
+typing
+persistence
+...
+
+//class- template, blueprint of object, specifications for object
+//object-instance of class, realized form of class
+//example- Laptop class, 9 objects 
+Laptop features- model, company, specification, price...
+Bike class, features- model, company, price, mileage
+//abstraction- considering essential features , ignoring the rest
+In Laptop class- only laptop features , not user specific features
+//data abstraction
+//code abstraction
+
+class Product{
+	int id;			//data abstraction
+	String name;
+	double price;
+
+	void buy(){	//code abstraction
+		//code
+	}
+
+	void sell(){
+		//code
+	}
+	...
+}
+
+
+//encapsulation- data+code, data hiding (using access modifiers)
+data-private
+code-public
+class Product{
+	private int  id;
+	....
+	
+	public void setId(int id){
+		this.id=id;		//'this' is a pointer to current instance
+	}
+	public int getId(){
+		return id;
+	}
+}
+
+
+Product p1=new Product();
+p1.setId(101);
+Product p2=new Product();
+p2.setId(120);
+
+
+//constructor
+special method whose name is same as classname
+has no return type
+used to initialize the object
+need not be called explicitly
+
+//example
+class Product{
+	int id;
+	String name;
+	Product(){
+		id=0;
+		name=null;
+	}
+}
+
+Product p=new Product();		//p.id=0, p.name=null
+
+//example
+class Product{
+	int id;
+	String name;
+	Product(){
+	}
+}
+
+Product p=new Product();		//p.id=0, p.name=null
+
+
+//example
+class Product{
+	int id;
+	String name;
+}
+
+Product p=new Product();		//p.id=0, p.name=null
+
+
+//Parameterized constructor
+
+class Product{
+	int id;
+	String name;
+
+	Product(){}
+	Product(int id, String name){
+		this.id=id;
+		this.name=name;
+	}
+}
+
+Product p1=new Product(101,"Mobile phone");
+Product p2=new Product();	
+
+
+//constructor overloading- multiple constructors in class
+class Product{
+	int id;
+	String name;
+
+	Product(){
+	}
+	Product(int id, String name){
+		this.id=id;
+		this.name=name;
+	}
+	Product(int id){
+		this.id=id;
+	}
+	Product(String name){
+		this.name=name;
+	}
+}
+
+Productp1,p2,p3,p4;
+
+p1=new Product();		//id=0, name=null
+p2=new Product(101);		//id=101, name=null
+p3=new Product("laptop");	//id=0, name=laptop
+p4=p3;				//id=0, name=laptop
+
+
+//constructor chaining
+class Product{
+	int id;
+	String name;
+
+	Product(){
+		//id=0;
+		//name=null;
+		this(0,null);
+	}
+	Product(int id, String name){
+		this.id=id;
+		this.name=name;
+	}
+	Product(int id){
+		//this.id=id;
+		this(id,null);
+	}
+	Product(String name){
+		//this.name=name;
+		this(0,name);
+	}
+}
+
+
+//static members
+static field
+static method
+static block
+static class
+static import
+
+//static field
+class Product{
+	int id;		//id, name instance fields
+	String name;
+	static double tax;	//tax is static(class) field
+
+	void calFinalPrice(double gst){	//gst, finalPrice local fields
+		double finalPrice;
+		static String policy;	//error
+		//code
+	}
+}
+
+//static import
+import static java.lng.Math.*;
+double findSquareRoot(double n){
+	return sqrt(n);
+}
+
+//static method- method does not require to be called using object, called using classname
+//inside a class
+
+			static		non-static
+----------------------------------------------------------------
+static			directly	using object
+non-static		directly	directly
+
+class A{
+	void m1(){
+		m3();
+		m4();
+	}
+	static void m2(){
+		A a=new A();
+		a.m3();
+		m4();
+	}
+	void m3(){
+	}
+	static void m4(){
+	}
+}
+
+
+//in different classes
+
+			static			non-static
+----------------------------------------------------------------
+static			using classname		using object
+non-static		using classname		using object
+
+class A{
+	void m1(){
+		B b=new B();
+		b.m3();
+		B.m4();
+	}
+	static void m2(){
+		B b=new B();
+		b.m3();
+		B.m4();
+	}
+}
+
+class B{
+	void m3(){
+	}
+	static void m4(){
+	}
+}
+
+
+
+//static class
+class Outer{
+	static class Inner{
+		....
+	}
+}
+
+
+//static block- initializes static fields
+static{
+	//initialization code
+}
+
+class Product{
+	static int count=1;
+	static{
+		count=0;
+	}
+
+	static{
+		count++;
+	}
+	public static void main(String[]args){
+		count+=1;
+		System.out.println(count);
+	}
+	static{
+		count+=100;
+	}
+}
+
+
+
+//Inheritance - reuse, extension
+//extends keyword
+//types-
+single inheritance
+multilevel inheritance
+hierarchical inheritance
+multiple inheritance		//not directly in Java, implemented using interfaces
+hybrid inheritance		//not possible in Java
+
+
+//imp points
+//private members are not inherited
+class Ticket{
+	private int count;
+}
+class AppSupportTicket extends Ticket{
+	void viewCount(){
+		//print count		//error,count is not member of AppSupportTicket
+	}
+}
+
+//derived class object can access members of base class
+class Ticket{
+	int ticketCount;
+	//.....
+}
+class AppSupportTicket extends Ticket{
+	int appSupportTicket;
+	//...
+}
+
+AppSupportTicket ast=new AppSupportTicket();
+ast.ticketCount	=10;
+ast.appSupportTicket=11;
+
+//derived class constructor always calls base class default constructor implicitly
+
+class Ticket{
+	int count;
+	/*Ticket(){
+		count=0;
+	}*/
+	Ticket(int count){
+		this.count=count;
+	}
+}
+
+class AppSupportTicket extends Ticket{
+	AppSupportTicket(){
+		//super();	//calls parent class default constructor implicitly
+		super(0);
+		count++;
+	}
+}
+
+AppSupportTicket ast=new AppSupportTicket();
+ast.count=>1
+
+//single inheritance- one - to - one mapping
+class Ticket{		//parent OR base OR super class
+	...
+}
+
+class AppSupportTicket extends Ticket{		//child OR derived OR sub class
+	...
+}
+
+
+//hierarchical inheritance  - one -many mapping
+class Ticket{
+	...
+}
+
+class AppSupportTicket extends Ticket{
+	...
+}
+
+class InfraSupportTicket extends Ticket{
+	....
+}
+
+
+//multilevel inheritance- downward chaining
+class Ticket{
+	...
+}
+
+class AppSupportTicket extends Ticket{
+	...
+}
+
+class CloudAppSupportTicket extends AppSupportTicket{
+	...
+}
+
+
+//who is parent class of Ticket-> java.lang.Object
+
+Object is cosmic/universal super class
+methods-
+Object(){}
+static{}
+boolean equals(){}
+int hashCode(){}
+void finalize(){}
+Object clone(){}
+void wait(){}
+void notify(){}
+void notifyAll(){}
+String toString(){}
+...
+
+//Method overloading- multiple methods with same name but different arg list- difference in arg can be - count, type , sequence...
+class Ticket{
+	void raise(){
+		//code
+	}
+	void raise(String description){
+		//code
+	}
+	void raise(String description, LocalDate date){
+		//code
+	}
+	void raise(LocalDate date, String description){
+		//code
+	}
+}
+
+new Ticket().raise("No AC in training room",LocalDate.now());
+
+//Method overriding- redefining parent's method in child class
+
+class Ticket{
+	void raise(){		//overridden method
+		//code
+	}
+}
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	void raise(){		//overriding method
+		//code
+	}
+}
+
+
+//imp points-
+//return type of overriding method should be covariant with overridden method
+
+class Ticket{
+	Number raise(){		//overridden method
+		//code
+	}
+}
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	Number raise(){		//okay, overriding method returns same object
+		//code
+	}
+}
+
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	Long raise(){		//okay, overriding method returns subclass of Number
+		//code
+	}
+}
+
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	Object raise(){		//error, overriding method returns different object
+		//code
+	}
+}
+
+
+//overriding method should not be less accessible
+public				//most accessible/visible
+protected
+default/friendly
+private				//least accessible/visible
+
+
+class Ticket{
+	Number raise(){		//overridden method
+		//code
+	}
+}
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	Number raise(){		//okay, overriding method has same visibility
+		//code
+	}
+}
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	protected Number raise(){		//okay, overriding method has higher visibility
+		//code
+	}
+}
+
+class AppSupportTicket extend Ticket{
+	@Override 
+	private Number raise(){		//error, overriding method has lower visibility
+		//code
+	}
+}
+

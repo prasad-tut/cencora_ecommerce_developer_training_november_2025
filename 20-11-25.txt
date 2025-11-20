@@ -1,0 +1,177 @@
+class Ticket{
+	....
+	int id;
+	void raiseTicket(){
+		...
+	}
+}
+
+class AppSupportTicket extends Ticket{
+	String application;
+	...
+	void raiseAppSupportTicket(){
+		...
+	}
+}
+
+
+Ticket ticket=new Ticket();
+ticket.id	//okay
+ticket.application	//error
+ticket.raiseTicket()	//okay
+ticket.raiseAppSupportTicket()	//error
+
+
+AppSupportTicket ticket=new AppSupportTicket();
+ticket.id	//okay
+ticket.application	//okay
+ticket.raiseTicket()	//okay
+ticket.raiseAppSupportTicket()	//okay
+
+
+//let us cosider
+class Ticket{
+	....
+	int id;
+	void report(){
+		...
+	}
+	void raise(){
+		...
+	}
+}
+
+class AppSupportTicket extends Ticket{
+	int id;
+	...
+	@Override
+	void raise(){
+		...
+	}
+	void resolve(){
+		....
+	}
+}
+
+
+Ticket ticket=new AppSupportTicket();		//upcasting
+ticket.id=123;	//Ticket's id
+ticket.raise();	//AppSupportTicket's raise(), dynamic method dispatch
+ticket.report();	
+ticket.resolve();	//error
+((AppSupportTicket)ticket).resolve();	//okay, downcasting
+AppSupportTicket t2=(AppSupportTicket)ticket;
+t2.resolve();	//fine
+
+
+//Iterator
+Iterator<Ticket> iterator=set.iterator();
+//methods-
+void remove()
+boolean hasNext()
+Object next()
+
+
+//ListIterator
+//methods-
+void remove()
+boolean hasNext()
+Object next()
+Object previous()
+boolean hasPrevious()
+
+PriorityQueue
+
+//multi-param generic
+class Generic<T,V>{
+	...
+}
+
+Generic<String, Double>g1=new Generic<>();
+
+//create Map of Ticket objects where key-hash code of Ticket object, value- Ticket object itself
+//count the no of tickets raised today
+
+//try this-
+subMap()
+headMap()
+tailMap()
+
+//In built FIs
+Supplier
+Consumer
+BiConsumer
+Predicate
+BiPredicate
+Function
+BiFunction
+
+
+//Relationships in classes-
+Association
+Inheritance/'is-a'
+Dependency
+Containment
+	Aggregation
+	Composition
+
+class Ticket{
+	...
+	RaisedBy raisedBy;
+	...
+}
+
+class RaisedBy{
+	....
+}
+
+
+
+class Ticket{
+	..
+	class RaisedBy{
+	....
+	}
+}
+
+//Testing-
+unit test
+integration test
+system test
+acceptance test
+regression test
+
+//types
+black box
+white box
+
+//step into 
+void m1(){
+	m2();
+}
+
+void m2(){
+	...
+}
+
+//step over
+
+//step out
+
+
+
+//Regular expression
+[a-z]		one letter a-z
+[a-z0-9]		one letter or one digit
+[a-z0-9_ ]	one character a-z or 0-9 or  or _
+[a-z]+	one or more letters
+[a-z]*  zero or more letters
+[a-z]{5}	exactly 5 letters
+[a-z]{5,10}	min 5 and max 10 letters
+[a-z]{5,}	min 5 letters max no limit
+
+String name;
+String patters="[A-Z][a-z]+";
+name="Prasad";
+name.matches(pattern)	=> true
+

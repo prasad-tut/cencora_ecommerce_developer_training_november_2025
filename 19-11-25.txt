@@ -1,0 +1,410 @@
+Consider following class and its members:
+class Ticket{
+	//private fields- id(int), description(String), raisedOn(LocalDate)
+	//constructor- with params description and raisedOn, id will be auto incremented
+	//override toString() to return stringformof Ticket object
+	//sttai int showTicketCount()-return no of tickets raised so far
+}
+
+class TicketMain{
+	//main() method- create array of three Ticket objects
+	//instatiate array elements and display details of each
+	//call showTicketCount() to display no of tickets raised 
+}
+
+//String- java.lang.String, used to create immutable objects
+//stored String Constant Pool 
+//can be created:
+//using literal
+String s1="cencora";	//creates one reference and one object on SCP
+//using new and String constructor
+String s2=new String("cencora- pune");// creates one reference and two objects: one SCP and another on heap
+
+String s3=s1;
+s1="cencora- Yerwada IT Park Pune"
+
+//StringBuilder and StringBuffer- for creating mutable objects
+StringBuilder sb=new StringBuilder("cencora Pune");
+
+
+//Exception handling
+//exception hierarchy
+
+java.lang.Throwable
+	Error-	represents abnormal condition which cannot be resolved, they need not be handled, example- UnknownError, MemoryError, 				StackOverflowError
+	Exception- represents abnormal condition which can be handled
+		....		//checked exception
+		RuntimeException	//unchecked exception
+			....
+
+
+//try- catch - finally
+try{
+	//code
+}
+catch(Exception e){
+	//code
+}
+finally{
+	//code
+}
+
+
+//try-catch
+//try-finally
+//try-catch-catch-catch...
+//try-catch-catch-catch...finally
+
+//significance of finally block
+try{
+	int a,b;
+	//accept values of a and b
+	if(b==0)
+		return
+	else
+		//print a/b
+}
+catch(ArithmeticException e){
+	//code1
+}
+finally{
+	//code2	
+}
+
+
+//finally, final and finalize are different
+finally- block used in exception handling
+finalize- method of Object class , garbage collector
+final- non access modifier, keyword
+final field cannot be modified
+final method cannot be overridden
+final class cannot be inherited
+//mostly final fields are static also
+class Ticket{
+	static final int maxResolutionTimeInHours=24;
+	int id;
+	String description;
+	...
+}
+
+
+//throws clause- used to throw an exception up in the call stack, written in header part
+class Ticket{
+	void raise(){
+		try{
+			checkIssue();
+		}catch(Exception e){
+			//code
+		}
+	}
+	void checkIssue() throws Exception{
+		//code
+	}
+}
+
+
+//throw clause-written inside method's body, raises the exception
+throw new Exception();
+
+//new features in exception
+//try with resource (automatic resource management)
+try(....){
+	//code
+}
+
+//catch rethrow
+try{
+	//code
+}
+catch(Exception e){
+	throw new e;
+}
+
+//multi exception handler
+try{
+	//code
+}
+catch(ClassNotFoundException e1){
+	//code
+}
+catch(SQLException e2){
+	//code
+}
+
+//both the catch block have same code, combine these two catch blocks
+
+try{
+	//code
+}
+catch(ClassNotFoundException | SQLException e){
+	//code
+}
+
+//overriding method can throw only those exceptions (or their subclasses) which have been thrown by overridden method
+
+class Ticket{
+	void raise()throws IOException{
+		//code
+	}
+}
+
+class AppSupportTicket extends Ticket{
+	@Override
+	void raise(){		//okay, overriding method not throwing any exception
+		//code
+	}
+}
+
+
+class AppSupportTicket extends Ticket{
+	@Override
+	void raise() throws IOException{	//okay, overriding method throwing same exception
+		//code
+	}
+}
+
+class AppSupportTicket extends Ticket{
+	@Override
+	void raise() throws FileNotFoundException{		//okay, overriding method  throwing subclass exception
+		//code
+	}
+}
+
+
+class AppSupportTicket extends Ticket{
+	@Override
+	void raise()throws Exception{		//error, overriding method throwing superclass exception
+		//code
+	}
+}
+
+
+class AppSupportTicket extends Ticket{
+	@Override
+	void raise()throws RuntimeException{		//error, overriding method throwing irrelevant  exception
+		//code
+	}
+}
+
+
+//File handing
+
+java.io.File- details of file
+
+//byte stream
+FileInputStream
+FileOutputStream
+DataInputStream
+
+//character stream
+FileReader
+FileWriter
+PrintWriter
+
+
+//Abstract class and method
+//Interface
+
+interface Ticket{
+	...
+	default void raise(){
+		//code
+	}
+	static void resolve(){
+		//code
+	}
+}
+
+Ticket.resolve();
+
+abstract class AppSupportTicket implements Ticket{
+}
+
+
+//inner class
+nested class
+static nested/inner class
+method local inner class
+anonymous class
+
+
+//nested class-
+class Ticket{
+	LocalDate raisedOn;
+	...
+	class Details{
+		String description;
+		...
+	}
+}
+
+Ticket ticket=new Ticket();
+Ticket.Details details=ticket.new Details();
+
+
+//static nested class-
+class Ticket{
+	LocalDate raisedOn;
+	...
+	static class Details{
+		String description;
+		...
+	}
+}
+
+Ticket ticket=new Ticket();
+Ticket.Details details=new Ticket.Details();
+
+
+//method local inner class
+class Ticket{
+	void raise(){
+		class Details{
+			...
+		}
+	}
+}
+
+
+//anonymous class
+
+interface Ticket{
+	void raise();
+}
+
+class TicketImpl implements Ticket{
+	@Override
+	public void raise(){
+		//code
+	}
+}
+
+new TicketImpl().raise();
+
+//functional interface- interface containing single abstract method
+
+//Lambda expression-
+()->{}
+
+
+//accessibility and packages
+p1	p2			A1->A, A2->A
+-------------
+A	A2
+A1	C
+B
+
+Let A is public class,
+If any member of A is:
+public- universally available, in A1, A2, B and C
+protected- accessible in same package and in subclasses of other package, in A1, A2 and B
+friendly- accessible within package only, in A1 and B
+private- only inside class, in A only
+
+
+//Generic- parameterized types, defined using <>
+generic class
+generic interface
+generic method
+
+
+
+generic class-
+class Ticket<T>{
+	...
+}
+
+//creating the objects
+Ticket<type-param> ticket=new Ticket<type-param>();
+
+//Collection framework-
+data structures
+java.util
+	Iterable
+		Collection
+			Set	- uniqueness
+				HashSet	
+				LikedHashSet
+				TreeSet
+
+			List	- order
+				Vector
+				ArrayList
+				LinkedList	
+
+			Queue	- priority based
+				DQueue
+				PriorityQueue
+
+
+//methods-
+add()
+remove()
+addAll()
+removeAll()
+capacity()
+size()
+....
+
+java.util.Map
+		HashMap
+		LinkedHashMap
+		TreeMap
+		Hashtable
+	
+//methods-
+put()
+get()
+
+
+indoor={'carrom','chess','tennis'}
+outdoor={'cricket','vollyball','football','kabaddi','hocky'}
+sports={}
+sports.addAll(indoor)
+sports.addAll(outdoor)
+//sports.removeAll(indoor)
+sports.retainAll(outdoor)
+
+//maven project goals- validate, compile, test, package, verify, install and deploy
+
+//for comparison- 
+java.lang.Comparable
+	int compareTo(Object o);
+
+java.util.Comparator
+	int compare(Object o1, Object o2);
+
+//homework
+Consider there is file unsorted_ticketdetails.csv containing ticket details in CSV format like: 
+101,Bug found in UI,2025-11-12 
+110,Stationary over,2025-11-19 
+...
+Read the contents of this file and sort these tickets based on date and store the sorted values in sorted_ticketdetails.csv
+
+//project structure
+Ticket class fields- id, description, raisedOn, constructors, getters and setters, toString()
+TicketComparator class- to compare tickets based on dates
+TicketDao class- methods to read file and sort tickets, write file
+class TicketDao{
+	private Set<Ticket>ticketSet=new TreeSet<new TicketComparator()>();
+	public void read(){
+		//code to read file contents line by line
+		//convert each line into Ticket object form	
+		//add each Ticket object into collection
+
+		//reading line
+		String line;
+		while((line=bufferedReader().readLine)!=null){
+			String[]tokens=line.split(",");
+			//using these tokens create Ticket object
+			//add Ticket object to collection
+		}
+	}
+	public void write(){
+		//read collection objects
+		//store into file
+	}
+}
+
+
+
