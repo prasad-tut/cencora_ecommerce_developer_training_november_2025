@@ -1,0 +1,10 @@
+request parameter is specified as follows:
+url?name=value&name=value&name=value...
+url?name=Prasad&city=Panvel
+@RequestParam("name") String username, @RequestParam("city") String city
+
+path variable is specified as follows:
+url/pathvalue
+url/Prasad/Panvel
+@GetMapping("/urlpattern/{name}/{city}")
+@PathVariable("name") String username, @PathVarible("city") String city

@@ -1,0 +1,310 @@
+//example
+package com.cencora;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class App {
+    public static void main( String[] args)throws ClassNotFoundException, SQLException {
+        String driver="com.mysql.cj.jdbc.Driver";
+        String url="jdbc:mysql://localhost:3306/cencoradb";
+        String username="root";
+        String password="root"; 
+        
+        //load the driver
+        Class.forName(driver);
+
+        //create the connection
+        Connection connection=DriverManager.getConnection(url,username,password);
+        if(connection!=null){
+            System.out.println("Connected Successfully");
+        }
+
+        //write and execute SQL queries
+        //PreparedStatement preparedStatement=connection.prepareStatement("create database cencoradb");
+        PreparedStatement preparedStatement=null;
+        String sql;
+        //sql= "create table ticket(id int primary key auto_increment, issue varchar(200) not null, raisedon varchar(20) not null)";
+        sql="insert into ticket(issue, raisedon) values('Internet not working', '2024-06-01'),('Computer slow', '2024-06-02'),('Software installation', '2024-06-03')";
+        preparedStatement=connection.prepareStatement(sql);
+        preparedStatement.execute();
+        //System.out.println("Table created successfully");
+
+        //close the connection
+        connection.close();
+    }
+}
+
+
+//example
+package com.cencora;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Properties;
+import java.util.Scanner;
+
+public class App {
+    public static void main( String[] args)throws ClassNotFoundException, SQLException, IOException {
+        Properties properties=new Properties();
+        //load the properties file
+        FileReader fileReader=new FileReader("src/main/resources/db.properties");
+        properties.load(fileReader);
+        
+            String driver="com.mysql.cj.jdbc.Driver";
+            String url="jdbc:mysql://localhost:3306/cencoradb";
+            String username="root";
+            String password="root"; 
+            
+        // String driver=properties.getProperty("db.driver");
+        // String url=properties.getProperty("db.url");
+        // String username=properties.getProperty("db.username");
+        // String password=properties.getProperty("db.password");
+
+        //load the driver
+        Class.forName(driver);
+
+        //create the connection
+        Connection connection=DriverManager.getConnection(url,username,password);
+        if(connection!=null){
+            System.out.println("Connected Successfully");
+        }
+
+        //write and execute SQL queries
+        PreparedStatement preparedStatement=null;
+        String sql;
+        //sql="insert into ticket(issue, raisedon) 1
+        // values('Internet not working', '2024-06-01'),('Computer slow', '2024-06-02'),('Software installation', '2024-06-03')";
+        sql="delete from ticket where id=?";
+        //System.out.println("Enter id to delete");
+        //int id=new Scanner(System.in).nextInt();
+        preparedStatement=connection.prepareStatement(sql);
+        //preparedStatement.setInt(1, id);
+        int n=preparedStatement.executeUpdate();
+        System.out.println(n+" row(s) affected");
+        connection.close();
+    }
+}
+
+
+ResultSet-
+	next()
+	first()
+	previous()
+	last()
+	isBeforeFirst(
+	isAfterLast()
+	...
+
+	getInt()	getInt("id")	OR getInt(1)
+	getString()
+	getDouble()
+	getDate()
+	...
+
+
+ticket-
+id	issue	raiseon
+-----------------------
+....
+
+select*from ticket=> id, issue, raisedon
+getInt(1)
+getString(2)
+getString(3)
+...
+
+select raisedon, issue from ticket=> raisedon, issue
+getString(1)-> raisedon
+...
+
+//example
+package com.cencora;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Properties;
+import java.util.Scanner;
+
+public class App {
+    public static void main( String[] args)throws ClassNotFoundException, SQLException, IOException {
+        Properties properties=new Properties();
+        //load the properties file
+        FileReader fileReader=new FileReader("src/main/resources/db.properties");
+        properties.load(fileReader);
+        
+            String driver="com.mysql.cj.jdbc.Driver";
+            String url="jdbc:mysql://localhost:3306/cencoradb";
+            String username="root";
+            String password="root"; 
+            
+        // String driver=properties.getProperty("db.driver");
+        // String url=properties.getProperty("db.url");
+        // String username=properties.getProperty("db.username");
+        // String password=properties.getProperty("db.password");
+
+        //load the driver
+        Class.forName(driver);
+
+        //create the connection
+        Connection connection=DriverManager.getConnection(url,username,password);
+        if(connection!=null){
+            System.out.println("Connected Successfully");
+        }
+
+        //write and execute SQL queries
+        PreparedStatement preparedStatement=null;
+        String sql;
+        sql="select*from ticket";
+        preparedStatement=connection.prepareStatement(sql);
+        ResultSet resultSet=preparedStatement.executeQuery();
+        while(resultSet.next()){
+            System.out.println("Ticket ID: "+resultSet.getInt(1));
+            System.out.println("Ticket Issue: "+resultSet.getString(2));
+            System.out.println("Ticket Date: "+resultSet.getString(3));
+            System.out.println("-------------------------------");
+        }
+
+        //close connection
+        connection.close();
+    }
+}
+
+
+//example
+package com.cencora;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Properties;
+import java.util.Scanner;
+
+public class App {
+    public static void main( String[] args)throws ClassNotFoundException, SQLException, IOException {
+        Properties properties=new Properties();
+
+        //load the properties file
+        //FileReader fileReader=new FileReader("src/main/resources/db.properties");
+        //properties.load(fileReader);
+        InputStream inputStream=App.class.getClassLoader().getResourceAsStream("db.properties");
+        properties.load(inputStream);   
+        
+        String driver=properties.getProperty("db.driver");
+        String url=properties.getProperty("db.url");
+        String username=properties.getProperty("db.username");
+        String password=properties.getProperty("db.password");
+
+        //load the driver
+        Class.forName(driver);
+
+        //create the connection
+        Connection connection=DriverManager.getConnection(url,username,password);
+        if(connection!=null){
+            System.out.println("Connected Successfully");
+        }
+
+        //write and execute SQL queries
+        PreparedStatement preparedStatement=null;
+        String sql;
+        sql="select*from ticket";
+        preparedStatement=connection.prepareStatement(sql);
+        ResultSet resultSet=preparedStatement.executeQuery();
+        while(resultSet.next()){
+            System.out.println("Ticket ID: "+resultSet.getInt(1));
+            System.out.println("Ticket Issue: "+resultSet.getString(2));
+            System.out.println("Ticket Date: "+resultSet.getString(3));
+            System.out.println("-------------------------------");
+        }
+
+        //close connection
+        connection.close();
+    }
+}
+
+
+
+//layered architecture
+DBConnection- class for database connection
+TicketRepository- interface which declares the functionalities
+TicketRepositoryImpl- class which implements TicketRepository methods
+TicketService- optional layer, interface  which declares service layer functionalities
+TicketServiceImpl- optional layer, class which implements TicketService
+UI-class containing UI requests
+TestCode- testing cases
+ExceptionHandler- exception handling code
+...
+
+
+//Sample hibernate.cfg.xml file
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/studentdb?useSSL=false&amp;serverTimezone=UTC</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+
+        <!-- SQL Dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- JDBC connection pool -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- Show SQL -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Automatically update schema -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mapping file(s) -->
+        <mapping resource="mgm/in/hibernate_jpa_app/Student.hbm.xml"/>
+
+    </session-factory>
+</hibernate-configuration>
+
+
+//Object Relational Mapping (ORM)
+object<->row
+
+providers/implementors-
+hibernate
+toplink
+eclipselink
+mbatis
+...
+
+
+//hibernate- HQL
+//resources-
+configuration file, hibernate.cfg.xml
+entity class- represents database table, uses annotations- @Id, @Entity, @Table, @Column etc..
+DAO class-
+Configuration
+SessionFactory
+Session
+Transaction
+Query

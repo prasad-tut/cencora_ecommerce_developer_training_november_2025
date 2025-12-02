@@ -1,0 +1,74 @@
+class Ticket{
+	...
+	Issue issue;
+}
+
+class Issue{
+	...
+}
+
+IoC- Inversion of Control
+DI- Dependency Injection
+mvn exec:java -Dexec.mainClass="com.cencora.App"
+
+//xml based configuration metadata
+//java based configuration metadata
+
+@Configuration
+class Spring{
+	@Bean
+	public Ticket ticket(){
+		return new Ticket();
+	}
+}
+
+
+//java annotation based configuration metadata
+@Configuration
+@ComponentScan
+class Spring{
+}
+
+//the target classes should be annotated with any of the following-
+@Component
+@Controller
+@Service
+@Repository
+
+//JDBC
+java.sql- JDBC API
+Connection
+Statement
+PreparedStatement
+CallableStatement
+DriverManager
+....
+
+//steps-
+1.load the driver
+2.create connection
+3.write and execute queries
+4.process the resultset
+5.close the connection
+
+//load the driver
+Class.forName("com.myql.jdbc.cj.Driver");
+ClassNotFoundException
+
+//create connection
+Connection connection=DriverManager.getConnection("url","user","password");
+url- protocol:subprotocol:db-address
+jdbc:mysql://host-address:port-no/db-name
+SQLException
+
+//write and execute queries
+Statement
+PreparedStatement
+CallableStatement
+
+boolean execute()		
+ResultSet executeQuery()		//DQL-select
+int executeUpdate()		//DML-insert, update and delete
+
+
+

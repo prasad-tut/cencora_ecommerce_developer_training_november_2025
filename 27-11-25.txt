@@ -1,0 +1,169 @@
+object can remain in 3 states-
+transient- not exiting (neither in hibernate not in database)
+persistent- object exists in hibernate as well as database
+detached -object exists in database but session is closed hence hibernate cannot find it
+
+new object-> transient
+transient + persist()	-> persistent
+persistent + remove() -> removed
+persistent + session.close()-> detached
+detached+ merge()-> persistent
+
+Ticket ticket=session.find("Ticket.class",id);
+session.merge(ticket);	//object persisted again
+session.close();
+
+
+
+class Ticket{
+	...
+	@Id
+	private int tid;	
+}
+
+class Executive{
+	...
+	@Id
+	private int eid
+}
+
+class Key{
+	private int tid;
+	private int eid;
+}
+
+@Entity
+class TicketExecutiveMapping{
+	@EmbeddedId
+	private Key key;
+	...
+}
+
+//Mapping
+//one-one- create additional field in any table
+employee
+id	name	email	phone		mid
+------------------------------
+....					
+....
+....
+
+machine
+id	config		srno		eid
+---------------------------------
+...
+...
+...
+
+
+//one-many
+employee
+id	name	email	phone	mid	one machine- many employees
+--------------------------------
+...				101
+...
+...				101
+
+machine
+id	config	srno 		eid		one employee-many machines
+----------------------
+...				1
+...
+...				1	
+	
+
+
+//many-many
+employee
+id	name	phone	email
+-----------------------------
+...
+...
+...
+
+
+project
+id	title	start	end
+-----------------------------
+...
+...
+...
+
+emp-prj		//many-many
+eid	pid
+--------------
+1	101
+2	101
+1	102
+
+
+Query("delete from ticket where raisedon='....'")
+deleteTicketRaisedOnDate();
+
+//finally
+///consider
+try{
+	//line1
+	//line2
+	//line3
+	//read a,b
+	//if b==0 then return
+	//else show a/b
+}
+catch(Exception e){
+	//line4
+}
+finally{
+	//line5
+}
+
+
+
+//Servlet- server side Java application
+
+to create our own servlet-
+//implement javax.servlet.Servlet
+//extend javax.servlet.GenericServlet
+//extend javax.servlet.http.HttpServlet
+
+
+class HelloServlet extends HttpServlet{
+	@Override
+	public void init(ServletConfig config)throws ServletException{
+		//initialization
+	}
+
+	@Override
+	public void destroy(){	
+		//destruction
+	}
+
+	@Override
+	public void doPost(HttpServletRequest request, HttpServletResponse response)throws IOException, SerletException{
+		//code
+	}
+}
+
+/home
+/about
+/get
+/edit
+
+
+@Controller
+class MyController{
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
